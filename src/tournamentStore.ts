@@ -47,11 +47,11 @@ const initialRows = Array.from({ length: 4 }, (_, id) => ({ id, name: '' }))
 
 export const useTournamentStore = create<TournamentStore>()((set, get) => ({
   draft: {
-    name: '',
+    name: 'Tournament',
     format: 'single',
     rows: initialRows,
     nextRowId: initialRows.length,
-    settings: { seeding: 'listed', thirdPlace: true, resetFinal: true, groupCount: 1, legs: 1 },
+    settings: { seeding: 'random', thirdPlace: true, resetFinal: true, groupCount: 1, legs: 1 },
   },
   view: 'setup',
   picks: {},

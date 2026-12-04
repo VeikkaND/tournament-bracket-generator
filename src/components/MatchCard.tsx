@@ -15,7 +15,7 @@ export function MatchCard({ result, names, onPick, reset }: { result: MatchResul
           <button type="button" className={selected ? 'match-entrant selected' : 'match-entrant'} key={index}
             disabled={!playable} aria-pressed={playable ? selected : undefined}
             onClick={() => { if (typeof entrant === 'number') onPick(entrant) }}>
-            <span title={label}>{label}</span>{selected && <Icon name="check" size={16} />}
+            <span title={label} className={entrant === undefined ? 'match-entrant-undefined' : 'match-entrant-found'}>{label}</span>{selected && <Icon name="check" size={16} />}
           </button>
         )
       })}
