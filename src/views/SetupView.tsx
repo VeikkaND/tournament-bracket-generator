@@ -1,11 +1,11 @@
 import type { FormEvent } from 'react'
 import { useShallow } from 'zustand/react/shallow'
 import { getSetupDetails, useTournamentStore } from '../tournamentStore'
-import { FormatSection } from './FormatSection'
-import { FormatSettings } from './FormatSettings'
-import { ParticipantsSection } from './ParticipantsSection'
-import { TournamentDetails } from './TournamentDetails'
-import { TournamentOverview } from './TournamentOverview'
+import { FormatSection } from '../components/FormatSection'
+import { FormatSettings } from '../components/FormatSettings'
+import { ParticipantsSection } from '../components/ParticipantsSection'
+import { TournamentDetails } from '../components/TournamentDetails'
+import { TournamentOverview } from '../components/TournamentOverview'
 
 export function SetupView({ onCreated }: { onCreated: () => void }) {
   const { draft, setName, setFormat, updateParticipant, removeParticipant, addParticipant, changeSetting, startTournament } =

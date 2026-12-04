@@ -1,7 +1,7 @@
 import { formats, resolveMatches } from '../tournament'
 import { useTournamentStore } from '../tournamentStore'
-import { BracketSection } from './BracketSection'
-import { Icon } from './Icon'
+import { BracketSection } from '../components/BracketSection'
+import { Icon } from '../components/Icon'
 
 export function TournamentView({ onEdit }: { onEdit: () => void }) {
   const tournament = useTournamentStore((state) => state.tournament)

@@ -98,7 +98,7 @@ input:not([type=radio], [type=checkbox]):hover, select:hover { border-color: #49
 .primary-button, .secondary-button { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 14px; border: 1px solid transparent; border-radius: 8px; font-size: .9375rem; font-weight: 700; }
 .primary-button { width: 100%; margin-top: 16px; background: var(--accent-strong); color: #1a112b; }
 .primary-button:hover:enabled { background: #c7acff; }
-.primary-button:disabled { background: #36264e; color: #d3baff; border-color: #4b3766; }
+.primary-button:disabled { background: #292929; color: #aaa; border-color: #454545; }
 .form-status { text-align: center; font-size: .8125rem; line-height: 1.4; color: var(--muted); min-height: 1.4em; margin-top: 9px; }
 .secondary-button { background: var(--accent-wash); color: var(--accent); border-color: #48375e; white-space: nowrap; }
 .secondary-button:hover { background: #37284b; }

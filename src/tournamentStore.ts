@@ -51,7 +51,7 @@ export const useTournamentStore = create<TournamentStore>()((set, get) => ({
     format: 'single',
     rows: initialRows,
     nextRowId: initialRows.length,
-    settings: { seeding: 'listed', thirdPlace: false, resetFinal: true, groupCount: 1, legs: 1 },
+    settings: { seeding: 'listed', thirdPlace: true, resetFinal: true, groupCount: 1, legs: 1 },
   },
   view: 'setup',
   picks: {},

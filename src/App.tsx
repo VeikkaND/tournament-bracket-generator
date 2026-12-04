@@ -1,6 +1,6 @@
 import { AppHeader } from './components/AppHeader'
-import { SetupView } from './components/SetupView'
-import { TournamentView } from './components/TournamentView'
+import { SetupView } from './views/SetupView'
+import { TournamentView } from './views/TournamentView'
 import { useTournamentStore } from './tournamentStore'
 import type { AppView } from './tournamentStore'
 import './App.css'
