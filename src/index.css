@@ -9,8 +9,8 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; min-width: 280px; min-height: 100vh; }
-button, input, select { font: inherit; }
+button, input, select, textarea { font: inherit; }
 button { cursor: pointer; }
 button:disabled { cursor: default; }
-:is(button, input, select, [tabindex]):focus-visible { outline: 2px solid #bca3ff; outline-offset: 3px; }
+:is(button, input, select, textarea, [tabindex]):focus-visible { outline: 2px solid #bca3ff; outline-offset: 3px; }
 h1, h2, h3, p, dl, dd { margin: 0; }

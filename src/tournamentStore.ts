@@ -10,6 +10,7 @@ type TournamentDraft = {
   format: Format
   rows: ParticipantRow[]
   nextRowId: number
+  participantText: string | null
   settings: Settings
 }
 
@@ -24,14 +25,23 @@ type TournamentStore = {
   updateParticipant: (id: number, name: string) => void
   removeParticipant: (id: number) => void
   addParticipant: () => void
+  setParticipantEntryMode: (useText: boolean) => void
+  setParticipantText: (text: string) => void
   navigate: (view: AppView) => void
   startTournament: () => boolean
   pickWinner: (id: number, entrant: number) => void
 }
 
+function getParticipantNames(draft: TournamentDraft) {
+  const names = draft.participantText === null
+    ? draft.rows.map((row) => row.name)
+    : draft.participantText.split(/\r\n|\n|\r/)
+  return names.map((name) => name.trim()).filter(Boolean)
+}
+
 export function getSetupDetails(draft: TournamentDraft) {
   const name = draft.name.trim()
-  const entrants = draft.rows.map((row) => row.name.trim()).filter(Boolean)
+  const entrants = getParticipantNames(draft)
   const maxGroups = Math.min(26, Math.max(1, Math.floor(entrants.length / 2)))
   const groupCount = Math.min(draft.settings.groupCount, maxGroups)
   const canCreate = name.length > 0 && entrants.length >= 2
@@ -51,6 +61,7 @@ export const useTournamentStore = create<TournamentStore>()((set, get) => ({
     format: 'single',
     rows: initialRows,
     nextRowId: initialRows.length,
+    participantText: null,
     settings: { seeding: 'random', thirdPlace: true, resetFinal: false, groupCount: 1, legs: 1 },
   },
   view: 'setup',
@@ -75,6 +86,23 @@ export const useTournamentStore = create<TournamentStore>()((set, get) => ({
       nextRowId: draft.nextRowId + 1,
     },
   })),
+  setParticipantEntryMode: (useText) => {
+    const { draft } = get()
+    if (useText === (draft.participantText !== null)) return
+    const names = getParticipantNames(draft)
+    if (useText) {
+      set({ draft: { ...draft, participantText: names.join('\n') } })
+      return
+    }
+
+    let nextRowId = draft.nextRowId
+    const rows = Array.from({ length: Math.max(draft.rows.length, names.length) }, (_, index) => ({
+      id: draft.rows[index]?.id ?? nextRowId++,
+      name: names[index] ?? '',
+    }))
+    set({ draft: { ...draft, rows, nextRowId, participantText: null } })
+  },
+  setParticipantText: (participantText) => set(({ draft }) => ({ draft: { ...draft, participantText } })),
   navigate: (view) => {
     if (view === 'tournament' && !get().tournament) return
     set({ view })

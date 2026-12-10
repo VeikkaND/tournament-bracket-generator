@@ -35,7 +35,7 @@ h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 740; line-height: 1.06; let
 .name-field, .select-field { display: grid; gap: 8px; }
 .name-field { margin-top: 16px; }
 .field-label { display: block; font-size: .875rem; font-weight: 600; }
-input:not([type=radio], [type=checkbox]), select {
+input:not([type=radio], [type=checkbox]), select, .participant-text {
   color: #f3f1fa;
   background: var(--field);
   border: 1px solid var(--border);
@@ -47,7 +47,16 @@ input:not([type=radio], [type=checkbox]), select {
   font-size: .9375rem;
 }
 input::placeholder { color: #918ca3; opacity: 1; }
-input:not([type=radio], [type=checkbox]):hover, select:hover { border-color: #49445c; }
+input:not([type=radio], [type=checkbox]):hover, select:hover, .participant-text:hover { border-color: #49445c; }
+.participant-entry-options { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.participant-entry-options label { position: relative; cursor: pointer; }
+.participant-entry-options input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.participant-entry-options > .field-label { flex-basis: 100%; }
+.participant-entry-options label span { display: block; padding: 7px 10px; border: 1px solid var(--border); border-radius: 7px; color: var(--muted); font-size: .875rem; font-weight: 600; }
+.participant-entry-options label:hover span { border-color: #6c5a88; }
+.participant-entry-options input:checked + span { background: var(--accent-wash); border-color: #9774d8; color: var(--accent); }
+.participant-entry-options input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
+.participant-text { display: block; margin-top: 12px; resize: vertical; line-height: 1.5; }
 .participant-list { display: grid; gap: 7px; margin-top: 12px; }
 .participant-row { display: grid; grid-template-columns: 24px minmax(0, 1fr) 32px; gap: 7px; align-items: center; }
 .participant-row input { min-height: 38px; padding-block: 8px; }

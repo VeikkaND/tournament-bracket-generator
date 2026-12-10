@@ -8,18 +8,15 @@ import { TournamentDetails } from '../components/TournamentDetails'
 import { TournamentOverview } from '../components/TournamentOverview'
 
 export function SetupView({ onCreated }: { onCreated: () => void }) {
-  const { draft, setName, setFormat, updateParticipant, removeParticipant, addParticipant, changeSetting, startTournament } =
+  const { draft, setName, setFormat, changeSetting, startTournament } =
     useTournamentStore(useShallow((state) => ({
       draft: state.draft,
       setName: state.setName,
       setFormat: state.setFormat,
-      updateParticipant: state.updateParticipant,
-      removeParticipant: state.removeParticipant,
-      addParticipant: state.addParticipant,
       changeSetting: state.changeSetting,
       startTournament: state.startTournament,
     })))
-  const { name, format, rows, settings } = draft
+  const { name, format, settings } = draft
   const { entrants, groupCount, maxGroups, canCreate, remaining } = getSetupDetails(draft)
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -37,8 +34,7 @@ export function SetupView({ onCreated }: { onCreated: () => void }) {
       <form className="setup-layout" onSubmit={handleSubmit}>
         <div className="setup-fields">
           <TournamentDetails name={name} onChange={setName} />
-          <ParticipantsSection rows={rows} count={entrants.length} updateParticipant={updateParticipant}
-            removeParticipant={removeParticipant} addParticipant={addParticipant} />
+          <ParticipantsSection count={entrants.length} />
           <FormatSection format={format} onChange={setFormat} />
           <FormatSettings format={format} settings={settings} groupCount={groupCount} maxGroups={maxGroups}
             changeSetting={changeSetting} />
