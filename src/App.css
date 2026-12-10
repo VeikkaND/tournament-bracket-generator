@@ -109,18 +109,16 @@ input:not([type=radio], [type=checkbox]):hover, select:hover { border-color: #49
 .rounds { display: flex; align-items: stretch; gap: 20px; overflow-x: auto; padding: 17px 3px 6px; }
 .round { flex: 0 0 205px; min-width: 0; display: flex; flex-direction: column; }
 .round :is(h3, h4) { font-size: .875rem; color: var(--muted); margin: 0 0 10px; }
-.double-bracket-scroll { overflow-x: auto; }
-.double-bracket-canvas { position: relative; width: max-content; min-width: 100%; padding-inline: 16px; }
+.double-bracket-scroll { overflow: auto hidden; }
+.double-bracket-canvas { position: relative; display: grid; grid-template-columns: max-content 205px; gap: 20px; width: max-content; min-width: 100%; padding-inline: 3px; }
 .bracket-connections { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; fill: none; stroke: #564767; }
 .double-bracket-stage, .double-bracket-finals { position: relative; }
 .double-bracket-stage > h3 { font-size: 1rem; margin-top: 20px; }
-.double-bracket-stage .rounds { width: max-content; overflow: visible; }
-.double-bracket-stage .round { width: 205px; }
-.double-bracket-finals { margin-top: 16px; padding: 20px 3px; }
-.double-bracket-finals:last-child { padding-bottom: 0; }
-.double-bracket-finals .rounds { flex-direction: column; align-items: center; gap: 16px; padding: 0; overflow: visible; }
-.double-bracket-finals .round { flex: 0 0 auto; width: min(205px, 100%); }
+.double-bracket-stage .rounds { display: grid; grid-auto-flow: column; grid-auto-columns: 205px; grid-template-rows: auto; overflow: visible; padding-inline: 0; }
+.double-bracket-finals { align-self: center; }
+.double-bracket-finals .rounds { padding: 0; overflow: visible; }
 .double-bracket-finals h3 { color: var(--accent); text-align: center; }
+.double-bracket-reset { margin-top: 8px; }
 .round-matches { display: flex; flex: 1; flex-direction: column; justify-content: space-around; gap: 12px; }
 .seeded-round { flex: initial; gap: 0; }
 .seeded-round .match-slot { height: var(--match-spacing); display: grid; align-content: center; position: relative; }

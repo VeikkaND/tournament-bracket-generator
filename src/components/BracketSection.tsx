@@ -19,8 +19,8 @@ export function BracketSection({ section, names, results, onPick }: BracketSecti
   )
 }
 
-export function BracketSectionContent({ section, names, results, onPick, roundHeading: RoundHeading = 'h3', hiddenMatches }:
-  BracketSectionProps & { roundHeading?: 'h3' | 'h4'; hiddenMatches?: ReadonlySet<number> }) {
+export function BracketSectionContent({ section, names, results, onPick, roundHeading: RoundHeading = 'h3', hiddenMatches, roundColumns }:
+  BracketSectionProps & { roundHeading?: 'h3' | 'h4'; hiddenMatches?: ReadonlySet<number>; roundColumns?: number[] }) {
   const isUpper = section.title === 'Tournament bracket' || section.title === 'Upper bracket'
   const isSeeded = isUpper || section.title === 'Lower bracket'
   const thirdPlaceRound = section.rounds.find((round) => round.title === 'Third place')
@@ -50,7 +50,10 @@ export function BracketSectionContent({ section, names, results, onPick, roundHe
       <div className="rounds">
         {bracketRounds.map((round, roundIndex) => (
           <div className="round" key={round.title}
-            style={isSeeded ? { '--match-spacing': `${88 * section.rounds[0].matches.length / round.matches.length}px` } as CSSProperties : undefined}>
+            style={isSeeded ? {
+              '--match-spacing': `${88 * section.rounds[0].matches.length / round.matches.length}px`,
+              gridColumn: roundColumns?.[roundIndex],
+            } as CSSProperties : undefined}>
             <RoundHeading>{round.title}</RoundHeading>
             <div className={isSeeded ? 'round-matches seeded-round' : 'round-matches'}>
               {round.matches.map((match, matchIndex) => {

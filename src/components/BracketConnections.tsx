@@ -22,10 +22,9 @@ function getPaths(canvas: HTMLElement, anchors: Map<number, HTMLElement>, connec
     if (!source || !target) return ''
 
     if (finalist !== undefined) {
-      // Route around the cards and enter beside the corresponding finalist.
-      const bend = Math.max(source.right, target.right) + 10
+      const bend = (source.right + target.left) / 2
       const entry = target.center + (finalist === 0 ? -1 : 1) * target.height / 4
-      return `M${source.right} ${source.center}H${bend}V${entry}H${target.right}`
+      return `M${source.right} ${source.center}H${bend}V${entry}H${target.left}`
     }
 
     let previous = source
