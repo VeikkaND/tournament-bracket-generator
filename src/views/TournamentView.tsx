@@ -1,6 +1,7 @@
 import { formats, resolveMatches } from '../tournament'
 import { useTournamentStore } from '../tournamentStore'
 import { BracketSection } from '../components/BracketSection'
+import { DoubleEliminationBracket } from '../components/DoubleEliminationBracket'
 import { Icon } from '../components/Icon'
 
 export function TournamentView({ onEdit }: { onEdit: () => void }) {
@@ -25,7 +26,9 @@ export function TournamentView({ onEdit }: { onEdit: () => void }) {
       </div>
       {typeof champion === 'number' && <div className="champion" role="status"><Icon name="trophy" /> <span>Champion</span><strong>{tournament.entrants[champion]}</strong></div>}
       <p className="match-instruction">Select a participant in a match to record its winner.</p>
-      {tournament.sections.map((section) => (
+      {tournament.format === 'double' ? (
+        <DoubleEliminationBracket sections={tournament.sections} names={tournament.entrants} results={results} onPick={pickWinner} />
+      ) : tournament.sections.map((section) => (
         <BracketSection key={section.title} section={section} names={tournament.entrants} results={results} onPick={pickWinner} />
       ))}
     </main>

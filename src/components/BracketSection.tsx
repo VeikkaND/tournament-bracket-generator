@@ -3,7 +3,7 @@ import type { MatchResult, Section } from '../tournament'
 import { MatchCard } from './MatchCard'
 import { SectionHeading } from './SectionHeading'
 
-type BracketSectionProps = {
+export type BracketSectionProps = {
   section: Section
   names: string[]
   results: Record<number, MatchResult>
@@ -11,7 +11,18 @@ type BracketSectionProps = {
 }
 
 export function BracketSection({ section, names, results, onPick }: BracketSectionProps) {
+  return (
+    <section className="panel bracket-panel">
+      <SectionHeading icon={section.entrants ? 'groups' : 'bracket'}>{section.title}</SectionHeading>
+      <BracketSectionContent section={section} names={names} results={results} onPick={onPick} />
+    </section>
+  )
+}
+
+export function BracketSectionContent({ section, names, results, onPick, roundHeading: RoundHeading = 'h3', hiddenMatches }:
+  BracketSectionProps & { roundHeading?: 'h3' | 'h4'; hiddenMatches?: ReadonlySet<number> }) {
   const isUpper = section.title === 'Tournament bracket' || section.title === 'Upper bracket'
+  const isSeeded = isUpper || section.title === 'Lower bracket'
   const thirdPlaceRound = section.rounds.find((round) => round.title === 'Third place')
   const thirdPlaceMatch = thirdPlaceRound?.matches[0]
   const bracketRounds = section.rounds.filter((round) => round !== thirdPlaceRound)
@@ -26,8 +37,7 @@ export function BracketSection({ section, names, results, onPick }: BracketSecti
     }
   }
   return (
-    <section className="panel bracket-panel">
-      <SectionHeading icon={section.entrants ? 'groups' : 'bracket'}>{section.title}</SectionHeading>
+    <>
       {section.entrants && (
         <table className="standings">
           <caption>Standings</caption>
@@ -40,19 +50,21 @@ export function BracketSection({ section, names, results, onPick }: BracketSecti
       <div className="rounds">
         {bracketRounds.map((round, roundIndex) => (
           <div className="round" key={round.title}
-            style={isUpper ? { '--match-spacing': `${88 * section.rounds[0].matches.length / round.matches.length}px` } as CSSProperties : undefined}>
-            <h3>{round.title}</h3>
-            <div className={isUpper ? 'round-matches seeded-round' : 'round-matches'}>
+            style={isSeeded ? { '--match-spacing': `${88 * section.rounds[0].matches.length / round.matches.length}px` } as CSSProperties : undefined}>
+            <RoundHeading>{round.title}</RoundHeading>
+            <div className={isSeeded ? 'round-matches seeded-round' : 'round-matches'}>
               {round.matches.map((match, matchIndex) => {
-                if (isUpper && roundIndex === 0 && !openingMatchVisibility[matchIndex]) {
-                  return <div key={match.id} className="match-slot" aria-hidden="true" />
+                const anchor = hiddenMatches ? match.id : undefined
+                const isHidden = hiddenMatches?.has(match.id) ?? (isUpper && roundIndex === 0 && !openingMatchVisibility[matchIndex])
+                if (isHidden) {
+                  return <div key={match.id} className="match-slot" data-bracket-match={anchor} aria-hidden="true" />
                 }
 
                 const feedsIn = roundIndex === 1
                   ? openingMatchVisibility[matchIndex * 2] || openingMatchVisibility[matchIndex * 2 + 1]
                   : roundIndex > 1
                 return (
-                  <div key={match.id} className={isUpper
+                  <div key={match.id} data-bracket-match={anchor} className={isUpper && !hiddenMatches
                     ? `match-slot${feedsIn ? ' feeds-in' : ''}${round.matches.length > 1 ? ' feeds-out' : ''}`
                     : 'match-slot'}>
                     <MatchCard result={results[match.id]} names={names} reset={match.resetOf !== undefined}
@@ -71,6 +83,6 @@ export function BracketSection({ section, names, results, onPick }: BracketSecti
           </div>
         ))}
       </div>
-    </section>
+    </>
   )
 }
