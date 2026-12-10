@@ -122,7 +122,7 @@ input:not([type=radio], [type=checkbox]):hover, select:hover { border-color: #49
 .round-matches { display: flex; flex: 1; flex-direction: column; justify-content: space-around; gap: 12px; }
 .seeded-round { flex: initial; gap: 0; }
 .seeded-round .match-slot { height: var(--match-spacing); display: grid; align-content: center; position: relative; }
-.third-place-match { margin-top: calc(3.5rem - var(--match-spacing) / 2); padding-top: 12px; border-top: 1px solid var(--border); }
+.third-place-match { margin-top: calc(4rem - var(--match-spacing) / 2); padding-top: 12px; border-top: 1px solid var(--border); }
 .third-place-match h3 { margin-top: 0; }
 .match-slot.feeds-in::before, .match-slot.feeds-out::after { content: ''; position: absolute; pointer-events: none; border-color: #564767; border-style: solid; border-width: 0; }
 .match-slot.feeds-in::before { width: 10px; top: 50%; left: -10px; border-top-width: 1px; }
@@ -134,6 +134,10 @@ input:not([type=radio], [type=checkbox]):hover, select:hover { border-color: #49
 .match-entrant:last-child { border-top: 1px solid var(--border); border-radius: 0 0 7px 7px; }
 .match-entrant span { overflow-wrap: anywhere; }
 :is(.seeded-round, .third-place-match) .match-entrant span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.match-name { padding: 4px 10px; border-bottom: 1px solid var(--border); color: var(--field); background: var(--accent); font-size: .8125rem; font-weight: bold; line-height: 1.25; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.match-name::first-letter { text-transform: uppercase; }
+.named-match .match-entrant { padding-block: 4px; }
+.named-match .match-entrant .match-entrant-undefined { font-size: .8125rem; line-height: 1.25; white-space: normal; }
 .match-entrant svg { flex-shrink: 0; }
 .match-entrant:disabled { color: var(--muted); }
 .match-entrant.selected, .match-entrant:hover:enabled { color: var(--accent); background: var(--accent-wash); }

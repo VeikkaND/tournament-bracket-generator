@@ -21,8 +21,12 @@ export function BracketSection({ section, names, results, onPick }: BracketSecti
 
 export function BracketSectionContent({ section, names, results, onPick, roundHeading: RoundHeading = 'h3', hiddenMatches, roundColumns }:
   BracketSectionProps & { roundHeading?: 'h3' | 'h4'; hiddenMatches?: ReadonlySet<number>; roundColumns?: number[] }) {
-  const isUpper = section.title === 'Tournament bracket' || section.title === 'Upper bracket'
-  const isSeeded = isUpper || section.title === 'Lower bracket'
+  const isSingleElimination = section.title === 'Tournament bracket'
+  const isUpper = isSingleElimination || section.title === 'Upper bracket'
+  const isLower = section.title === 'Lower bracket'
+  const isSeeded = isUpper || isLower
+  const showPendingLabels = isSingleElimination || isLower
+  const slotHeight = showPendingLabels ? 116 : 108
   const thirdPlaceRound = section.rounds.find((round) => round.title === 'Third place')
   const thirdPlaceMatch = thirdPlaceRound?.matches[0]
   const bracketRounds = section.rounds.filter((round) => round !== thirdPlaceRound)
@@ -51,7 +55,7 @@ export function BracketSectionContent({ section, names, results, onPick, roundHe
         {bracketRounds.map((round, roundIndex) => (
           <div className="round" key={round.title}
             style={isSeeded ? {
-              '--match-spacing': `${88 * section.rounds[0].matches.length / round.matches.length}px`,
+              '--match-spacing': `${slotHeight * section.rounds[0].matches.length / round.matches.length}px`,
               gridColumn: roundColumns?.[roundIndex],
             } as CSSProperties : undefined}>
             <RoundHeading>{round.title}</RoundHeading>
@@ -71,6 +75,7 @@ export function BracketSectionContent({ section, names, results, onPick, roundHe
                     ? `match-slot${feedsIn ? ' feeds-in' : ''}${round.matches.length > 1 ? ' feeds-out' : ''}`
                     : 'match-slot'}>
                     <MatchCard result={results[match.id]} names={names} reset={match.resetOf !== undefined}
+                      matchName={isSeeded ? match.name : undefined} showPendingLabels={showPendingLabels}
                       onPick={(entrant) => onPick(match.id, entrant)} />
                   </div>
                 )
@@ -80,6 +85,7 @@ export function BracketSectionContent({ section, names, results, onPick, roundHe
               <div className="third-place-match">
                 <h3>{thirdPlaceRound.title}</h3>
                 <MatchCard result={results[thirdPlaceMatch.id]} names={names} reset={false}
+                  matchName={thirdPlaceMatch.name} showPendingLabels
                   onPick={(entrant) => onPick(thirdPlaceMatch.id, entrant)} />
               </div>
             )}
