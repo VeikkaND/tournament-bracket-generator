@@ -4,5 +4,5 @@ import { defineConfig } from 'vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
-  base: "/tournament-bracket-generator/"
+  base: '/tournament-bracket-generator/'
 })
